@@ -2,7 +2,7 @@
 
 Código [OpenTofu](https://opentofu.org/) que recria sob demanda a Knowledge Base do Amazon Bedrock usada nos estudos para a certificação AWS de IA generativa.
 
-A Knowledge Base `sundog-rag` guarda os embeddings numa coleção do Amazon OpenSearch Serverless, que **cobra por hora mesmo sem uso**. Por isso ela é criada ao começar a estudar (`scripts/up.sh`) e destruída ao terminar (`scripts/down.sh`), sempre com a mesma configuração.
+A Knowledge Base `fl-rag` guarda os embeddings numa coleção do Amazon OpenSearch Serverless, que **cobra por hora mesmo sem uso**. Por isso ela é criada ao começar a estudar (`scripts/up.sh`) e destruída ao terminar (`scripts/down.sh`), sempre com a mesma configuração.
 
 ## Estrutura
 
@@ -35,7 +35,7 @@ O state é local (arquivos `terraform.tfstate` em cada diretório, fora do Git).
    tofu -chdir=persistent apply
    ```
 
-2. Remova a Knowledge Base e a coleção criadas pelo console (o nome `sundog-rag` da KB precisa estar livre, e a coleção antiga continua cobrando). No console do Bedrock, apague a KB `sundog-rag`; no console do OpenSearch Serverless, apague a coleção `bedrock-knowledge-base-…` e as políticas com o mesmo nome; no IAM, apague a role `AmazonBedrockExecutionRoleForKnowledgeBase_…` e as políticas dela. O bucket fica.
+2. Remova a Knowledge Base e a coleção criadas pelo console (o nome `fl-rag` da KB precisa estar livre, e a coleção antiga continua cobrando). No console do Bedrock, apague a KB `fl-rag`; no console do OpenSearch Serverless, apague a coleção `bedrock-knowledge-base-…` e as políticas com o mesmo nome; no IAM, apague a role `AmazonBedrockExecutionRoleForKnowledgeBase_…` e as políticas dela. O bucket fica.
 
 3. Siga o uso diário abaixo.
 
@@ -74,7 +74,7 @@ Bedrock (embeddings na ingestão e consultas) e S3 cobram por uso e custam centa
 
 ## Testar no console
 
-1. Abra o console do Amazon Bedrock em `us-east-1` e vá em **Knowledge Bases** → `sundog-rag`.
+1. Abra o console do Amazon Bedrock em `us-east-1` e vá em **Knowledge Bases** → `fl-rag`.
 2. Clique em **Test knowledge base**, escolha um modelo para gerar respostas (ou desligue a geração para ver só os trechos recuperados) e faça uma pergunta sobre o livro.
 3. A resposta deve citar trechos do documento do bucket. Se nada for encontrado, confira em **Data source** → `franks-book` se a última sincronização terminou com sucesso.
 
