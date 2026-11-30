@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cria a Knowledge Base (OpenTofu) e sincroniza o data source, esperando a
+# Cria a Knowledge Base e o guardrail (OpenTofu) e sincroniza o data source, esperando a
 # ingestão terminar. Uso: scripts/up.sh [argumentos do tofu apply]
 # Exemplo: scripts/up.sh -auto-approve
 #
@@ -48,6 +48,7 @@ tofu -chdir="$kb_dir" apply "$@"
 knowledge_base_id="$(tofu -chdir="$kb_dir" output -raw knowledge_base_id)"
 data_source_id="$(tofu -chdir="$kb_dir" output -raw data_source_id)"
 region="$(tofu -chdir="$kb_dir" output -raw region)"
+guardrail_id="$(tofu -chdir="$kb_dir" output -raw guardrail_id)"
 
 ingestion_job() {
   aws bedrock-agent get-ingestion-job \
@@ -97,6 +98,7 @@ while true; do
       fi
 
       echo "Knowledge Base pronta: $knowledge_base_id (região $region)."
+      echo "Guardrail pronto: $guardrail_id (versão DRAFT)."
       exit 0
       ;;
     FAILED | STOPPED)

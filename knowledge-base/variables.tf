@@ -1,5 +1,5 @@
 variable "region" {
-  description = "Região AWS da Knowledge Base, da coleção e do modelo de embedding."
+  description = "Região AWS da Knowledge Base, da coleção, do modelo de embedding e do guardrail (só regiões dos EUA: o perfil cross-region do guardrail é us.guardrail.v1:0)."
   type        = string
   default     = "us-east-1"
 }
@@ -45,4 +45,10 @@ variable "embedding_dimensions" {
   description = "Dimensão dos vetores gerados pelo modelo de embedding."
   type        = number
   default     = 1024
+}
+
+variable "guardrail_name" {
+  description = "Nome do guardrail do Bedrock."
+  type        = string
+  default     = "fl-guardrails"
 }
