@@ -17,3 +17,8 @@ output "collection_endpoint" {
   description = "Endpoint da coleção do OpenSearch Serverless."
   value       = aws_opensearchserverless_collection.kb.collection_endpoint
 }
+
+output "guardrail_id" {
+  description = "ID do guardrail (versão DRAFT)."
+  value       = aws_bedrock_guardrail.lab.guardrail_id
+}

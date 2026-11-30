@@ -1,5 +1,5 @@
 variable "region" {
-  description = "Região AWS da Knowledge Base, da coleção e do modelo de embedding."
+  description = "Região AWS da Knowledge Base, da coleção, do modelo de embedding e do guardrail (só regiões dos EUA: o perfil cross-region do guardrail é us.guardrail.v1:0)."
   type        = string
   default     = "us-east-1"
 }
@@ -7,7 +7,7 @@ variable "region" {
 variable "knowledge_base_name" {
   description = "Nome da Knowledge Base do Bedrock."
   type        = string
-  default     = "sundog-rag"
+  default     = "fl-rag"
 }
 
 variable "data_source_name" {
@@ -25,7 +25,7 @@ variable "bucket_name" {
 variable "collection_name" {
   description = "Nome da coleção do OpenSearch Serverless; também é o prefixo das políticas (3 a 32 caracteres, minúsculas, números e hífen, começando por letra)."
   type        = string
-  default     = "sundog-rag"
+  default     = "fl-rag"
 
   validation {
     # Os nomes das políticas acrescentam até 7 caracteres ("-access") e
@@ -45,4 +45,10 @@ variable "embedding_dimensions" {
   description = "Dimensão dos vetores gerados pelo modelo de embedding."
   type        = number
   default     = 1024
+}
+
+variable "guardrail_name" {
+  description = "Nome do guardrail do Bedrock."
+  type        = string
+  default     = "fl-guardrails"
 }

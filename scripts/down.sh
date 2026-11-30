@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Destrói a Knowledge Base, a coleção do OpenSearch Serverless e a role
+# Destrói a Knowledge Base, o guardrail, a coleção do OpenSearch Serverless e a role
 # (o bucket em persistent/ não é afetado) e confere se sobrou alguma coleção
 # cobrando na região, mesmo que o destroy falhe.
 # Uso: scripts/down.sh [argumentos do tofu destroy]
