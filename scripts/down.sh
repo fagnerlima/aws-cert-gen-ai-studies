@@ -16,7 +16,12 @@ if [[ ! -d "$kb_dir/.terraform" ]]; then
 fi
 
 # Lê a região antes do destroy, porque depois o state fica sem outputs.
-region="$(tofu -chdir="$kb_dir" output -raw region 2>/dev/null || echo "$default_region")"
+# Com o state já sem outputs, o Tofu sai com 0 e imprime um aviso no stdout; por
+# isso só aceita o que tem formato de região.
+if ! region="$(tofu -chdir="$kb_dir" output -raw region 2>/dev/null)" ||
+  [[ ! "$region" =~ ^[a-z]{2,}(-[a-z]+)+-[0-9]+$ ]]; then
+  region="$default_region"
+fi
 
 destroy_status=0
 tofu -chdir="$kb_dir" destroy "$@" || destroy_status=$?

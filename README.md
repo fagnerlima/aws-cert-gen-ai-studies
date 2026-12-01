@@ -12,6 +12,7 @@ A Knowledge Base `fl-rag` guarda os embeddings numa coleção do Amazon OpenSear
 | `knowledge-base/` | Role IAM da KB, políticas e coleção do OpenSearch Serverless, índice vetorial, Knowledge Base, data source S3 e guardrail | Criado e destruído a cada sessão |
 | `scripts/up.sh` | `tofu apply` em `knowledge-base/` e ingestão do data source, esperando terminar | — |
 | `scripts/down.sh` | `tofu destroy` em `knowledge-base/` e aviso se sobrar coleção do OpenSearch Serverless | — |
+| `scripts/down_test.sh` | Testa o `down.sh` com `tofu` e `aws` simulados, sem acessar a AWS | — |
 
 Configuração replicada: região `us-east-1`; KB do tipo VECTOR com embedding `amazon.titan-embed-text-v2:0` (1024 dimensões, FLOAT32); coleção VECTORSEARCH sem réplicas standby, criptografada com chave da AWS e com endpoint acessível pela internet (autenticação IAM; sem dashboard); índice `bedrock-knowledge-base-default-index` (HNSW, FAISS, L2); data source `franks-book` com chunking padrão e política de exclusão de dados DELETE; guardrail `fl-guardrails` (versão DRAFT, tier STANDARD com o perfil cross-region `us.guardrail.v1:0`) com filtros de conteúdo e de ataque de prompt em HIGH, tópico negado `no-politics`, a palavra `potato` e a lista de profanidade bloqueadas, PII anonimizada e grounding/relevância em 0,7.
 
